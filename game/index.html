@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Attic — Spot the Difference</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-title">
+      <span class="hud-logo">&#9200;</span>
+      <span>The Clockmaker&rsquo;s Attic</span>
+    </div>
+    <div class="hud-mid">
+      <span id="sceneName" class="hud-scene">Workbench</span>
+      <span id="counter" class="hud-counter">Found 0/7 &middot; 7 left</span>
+      <span id="timer" class="hud-timer">2:00</span>
+    </div>
+    <div class="hud-right">
+      <span id="score" class="hud-score">Score 0</span>
+      <span id="streak" class="hud-streak">Streak 0</span>
+      <button id="hintBtn" type="button" title="Hint (H)">Hint (H) &middot; <span id="hintsLeft">3</span></button>
+      <button id="muteBtn" type="button" title="Mute (M)">Sound: On (M)</button>
+    </div>
+  </header>
+
+  <div id="scenes">
+    <button class="scene-tab active" data-scene="0" type="button">1 &middot; Workbench</button>
+    <button class="scene-tab" data-scene="1" type="button">2 &middot; Window at Dusk</button>
+    <button class="scene-tab" data-scene="2" type="button">3 &middot; Bookshelf</button>
+  </div>
+
+  <main id="boards">
+    <figure class="panel">
+      <figcaption>Original &mdash; the attic as it was</figcaption>
+      <canvas id="leftCanvas" width="600" height="440" aria-label="Left picture: the original attic scene"></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>VS</span></div>
+    <figure class="panel">
+      <figcaption>Changed &mdash; seven things differ</figcaption>
+      <canvas id="rightCanvas" width="600" height="440" aria-label="Right picture: the changed attic scene"></canvas>
+    </figure>
+  </main>
+
+  <footer id="statusbar">
+    <span id="message">Click a difference on either picture. H = hint, M = sound, 1/2/3 = change scene.</span>
+    <span id="totalFound">Total found 0/21</span>
+  </footer>
+
+  <div id="overlay" class="overlay">
+    <div id="overlayCard" class="overlay-card"></div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
